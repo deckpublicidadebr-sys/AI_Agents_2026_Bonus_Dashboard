@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Agents 2026 — Bonus Dashboard</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  --blue: #00D4FF;
+  --purple: #8B5CF6;
+  --green: #00FF88;
+  --pink: #FF006E;
+  --orange: #FF8C00;
+  --bg: #0A0A0F;
+  --card: #12121A;
+  --mid: #1E1E2E;
+  --border: #2A2A3E;
+  --gray: #A0A0B0;
+  --white: #F0F0FF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Space Mono', monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* BG grid */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ambient glows */
+body::after {
+  content: '';
+  position: fixed;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139,92,246,0.08) 0%, transparent 70%);
+  top: -200px; right: -200px;
+  pointer-events: none; z-index: 0;
+}
+
+.glow-orb {
+  position: fixed;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+  bottom: -100px; left: -100px;
+  pointer-events: none; z-index: 0;
+}
+
+/* ─── HEADER ─── */
+header {
+  position: relative; z-index: 10;
+  padding: 24px 32px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10,10,15,0.9);
+  backdrop-filter: blur(12px);
+  position: sticky; top: 0;
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px; font-weight: 900;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: 2px;
+}
+
+.header-badges {
+  display: flex; gap: 12px; align-items: center;
+}
+
+.hbadge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px; font-weight: 700;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1px;
+}
+.hbadge.blue { background: rgba(0,212,255,0.15); color: var(--blue); border: 1px solid rgba(0,212,255,0.3); }
+.hbadge.purple { background: rgba(139,92,246,0.15); color: var(--purple); border: 1px solid rgba(139,92,246,0.3); }
+
+/* ─── MAIN LAYOUT ─── */
+.container {
+  position: relative; z-index: 1;
+  max-width: 1200px; margin: 0 auto; padding: 0 24px 60px;
+}
+
+/* ─── TABS ─── */
+.tabs {
+  display: flex; gap: 0; margin: 28px 0 32px;
+  border: 1px solid var(--border); border-radius: 12px;
+  overflow: hidden; background: var(--card);
+}
+
+.tab {
+  flex: 1; padding: 14px 8px;
+  background: none; border: none; cursor: pointer;
+  color: var(--gray); font-family: 'Space Mono', monospace;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+  transition: all 0.25s; text-align: center;
+  border-right: 1px solid var(--border);
+  line-height: 1.4;
+}
+.tab:last-child { border-right: none; }
+.tab:hover { color: var(--white); background: rgba(255,255,255,0.03); }
+.tab.active {
+  color: var(--bg);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+}
+.tab.active.t0 { background: var(--blue); }
+.tab.active.t1 { background: var(--purple); }
+.tab.active.t2 { background: var(--green); color: var(--bg); }
+.tab.active.t3 { background: var(--orange); }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ─── SECTION TITLES ─── */
+.section-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px; letter-spacing: 3px;
+  color: var(--gray); text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.section-title span { color: var(--blue); }
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  position: relative; overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+}
+.card.blue::before { background: linear-gradient(90deg, var(--blue), transparent); }
+.card.purple::before { background: linear-gradient(90deg, var(--purple), transparent); }
+.card.green::before { background: linear-gradient(90deg, var(--green), transparent); }
+.card.pink::before { background: linear-gradient(90deg, var(--pink), transparent); }
+.card.orange::before { background: linear-gradient(90deg, var(--orange), transparent); }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 24px; }
+
+/* ─── STAT CARDS ─── */
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.stat-card:hover { transform: translateY(-2px); }
+.stat-card.blue { border-top: 2px solid var(--blue); }
+.stat-card.purple { border-top: 2px solid var(--purple); }
+.stat-card.green { border-top: 2px solid var(--green); }
+.stat-card.pink { border-top: 2px solid var(--pink); }
+.stat-card.orange { border-top: 2px solid var(--orange); }
+
+.stat-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 26px; font-weight: 900;
+  margin-bottom: 4px;
+}
+.stat-value.blue { color: var(--blue); }
+.stat-value.purple { color: var(--purple); }
+.stat-value.green { color: var(--green); }
+.stat-value.pink { color: var(--pink); }
+.stat-value.orange { color: var(--orange); }
+
+.stat-label {
+  font-size: 10px; color: var(--gray);
+  letter-spacing: 1px; text-transform: uppercase;
+}
+
+/* ─── PROGRESS BAR ─── */
+.prog-wrap { margin: 8px 0; }
+.prog-label {
+  display: flex; justify-content: space-between;
+  font-size: 10px; color: var(--gray); margin-bottom: 5px;
+}
+.prog-track {
+  height: 8px; background: var(--mid);
+  border-radius: 4px; overflow: hidden;
+}
+.prog-fill {
+  height: 100%; border-radius: 4px;
+  transition: width 1s ease;
+  position: relative;
+}
+.prog-fill::after {
+  content: '';
+  position: absolute; right: 0; top: 0; bottom: 0;
+  width: 20px;
+  background: rgba(255,255,255,0.3);
+  filter: blur(4px);
+}
+.prog-fill.blue { background: linear-gradient(90deg, var(--blue), #0099BB); }
+.prog-fill.purple { background: linear-gradient(90deg, var(--purple), #6C46C9); }
+.prog-fill.green { background: linear-gradient(90deg, var(--green), #00BB66); }
+.prog-fill.pink { background: linear-gradient(90deg, var(--pink), #BB0055); }
+.prog-fill.orange { background: linear-gradient(90deg, var(--orange), #BB6600); }
+
+/* ─── TABLE ─── */
+.data-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 12px;
+}
+.data-table th {
+  padding: 10px 12px; text-align: left;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px; letter-spacing: 1.5px;
+  color: var(--gray); text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255,255,255,0.02);
+}
+.data-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--white);
+  vertical-align: middle;
+}
+.data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.tag {
+  display: inline-block;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 10px; font-weight: 700;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 0.5px;
+}
+.tag.blue { background: rgba(0,212,255,0.15); color: var(--blue); }
+.tag.purple { background: rgba(139,92,246,0.15); color: var(--purple); }
+.tag.green { background: rgba(0,255,136,0.15); color: var(--green); }
+.tag.pink { background: rgba(255,0,110,0.15); color: var(--pink); }
+.tag.orange { background: rgba(255,140,0,0.15); color: var(--orange); }
+
+/* ─── INPUT STYLES ─── */
+input, select, textarea {
+  background: var(--mid);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--white);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  padding: 10px 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+}
+select option { background: var(--mid); }
+label {
+  display: block;
+  font-size: 10px; color: var(--gray);
+  letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 6px; font-weight: 700;
+}
+
+/* ─── BUTTON ─── */
+.btn {
+  padding: 12px 24px; border-radius: 10px;
+  border: none; cursor: pointer;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  transition: all 0.2s;
+}
+.btn.blue {
+  background: var(--blue); color: var(--bg);
+  box-shadow: 0 0 20px rgba(0,212,255,0.3);
+}
+.btn.blue:hover { box-shadow: 0 0 30px rgba(0,212,255,0.5); transform: translateY(-1px); }
+.btn.purple {
+  background: var(--purple); color: white;
+  box-shadow: 0 0 20px rgba(139,92,246,0.3);
+}
+.btn.ghost {
+  background: none; color: var(--gray);
+  border: 1px solid var(--border);
+}
+.btn.ghost:hover { border-color: var(--gray); color: var(--white); }
+.btn.sm { padding: 7px 16px; font-size: 9px; }
+.btn.danger { background: rgba(255,0,110,0.2); color: var(--pink); border: 1px solid var(--pink); }
+
+/* ─── LEVEL BADGE ─── */
+.level-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 20px; border-radius: 30px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px; font-weight: 900;
+  letter-spacing: 2px;
+}
+.level-badge.l1 { background: rgba(0,212,255,0.1); color: var(--blue); border: 1px solid rgba(0,212,255,0.3); }
+.level-badge.l2 { background: rgba(139,92,246,0.15); color: var(--purple); border: 1px solid rgba(139,92,246,0.4); }
+.level-badge.l3 { background: rgba(0,255,136,0.1); color: var(--green); border: 1px solid rgba(0,255,136,0.3); }
+.level-badge.l4 { background: rgba(255,140,0,0.15); color: var(--orange); border: 1px solid rgba(255,140,0,0.4); }
+.level-badge.l5 { 
+  background: linear-gradient(135deg, rgba(255,0,110,0.2), rgba(139,92,246,0.2));
+  color: var(--pink); border: 1px solid var(--pink);
+  box-shadow: 0 0 20px rgba(255,0,110,0.2);
+}
+
+/* ─── CHART ─── */
+.chart-container { position: relative; height: 200px; }
+.bar-chart {
+  display: flex; align-items: flex-end; gap: 8px;
+  height: 100%; padding-bottom: 24px;
+}
+.bar-wrap {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: flex-end;
+}
+.bar {
+  width: 100%; border-radius: 6px 6px 0 0;
+  transition: height 0.8s cubic-bezier(0.34,1.56,0.64,1);
+  position: relative; cursor: pointer;
+  min-height: 4px;
+}
+.bar:hover { filter: brightness(1.2); }
+.bar-val {
+  position: absolute; top: -20px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px; font-family: 'Orbitron', sans-serif;
+  white-space: nowrap;
+}
+.bar-lbl {
+  font-size: 9px; color: var(--gray);
+  margin-top: 6px; text-align: center;
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+/* ─── CHECKLIST ITEMS ─── */
+.check-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  cursor: pointer;
+}
+.check-item:last-child { border-bottom: none; }
+.check-box {
+  width: 20px; height: 20px; border-radius: 6px;
+  border: 2px solid var(--border);
+  flex-shrink: 0; margin-top: 1px;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+}
+.check-item.done .check-box {
+  background: var(--green);
+  border-color: var(--green);
+  box-shadow: 0 0 8px rgba(0,255,136,0.4);
+}
+.check-text { flex: 1; }
+.check-title {
+  font-size: 12px; font-weight: 700; margin-bottom: 3px;
+  transition: color 0.2s;
+}
+.check-item.done .check-title {
+  text-decoration: line-through; color: var(--gray);
+}
+.check-sub { font-size: 10px; color: var(--gray); line-height: 1.5; }
+.check-pts {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px; color: var(--orange);
+  flex-shrink: 0;
+}
+
+/* ─── ROI CALCULATOR ─── */
+.roi-result {
+  background: var(--mid); border-radius: 12px; padding: 20px;
+  text-align: center;
+}
+.roi-number {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 36px; font-weight: 900;
+  background: linear-gradient(135deg, var(--green), var(--blue));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  margin: 8px 0;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.form-group { margin-bottom: 16px; }
+
+/* ─── LEADERBOARD ─── */
+.lb-row {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 16px;
+  background: var(--mid); border-radius: 10px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s;
+}
+.lb-row:hover { border-color: var(--purple); }
+.lb-rank {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px; font-weight: 900;
+  width: 30px; text-align: center;
+}
+.lb-rank.gold { color: #FFD700; }
+.lb-rank.silver { color: #C0C0C0; }
+.lb-rank.bronze { color: #CD7F32; }
+.lb-name { flex: 1; font-size: 13px; font-weight: 700; }
+.lb-pts {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px; color: var(--orange);
+}
+.lb-level { font-size: 10px; color: var(--gray); }
+
+/* ─── AGENT CARDS ─── */
+.agent-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px;
+  transition: all 0.3s; cursor: pointer;
+}
+.agent-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+.agent-icon {
+  font-size: 28px; margin-bottom: 10px;
+}
+.agent-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 1px; margin-bottom: 8px;
+}
+.agent-desc { font-size: 11px; color: var(--gray); line-height: 1.6; margin-bottom: 12px; }
+
+/* ─── WEEK PLANNER ─── */
+.week-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+}
+.day-card {
+  background: var(--mid); border-radius: 10px; padding: 12px 8px;
+  text-align: center; border: 1px solid var(--border);
+}
+.day-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px; color: var(--gray);
+  letter-spacing: 1px; margin-bottom: 8px;
+}
+.day-task {
+  font-size: 10px; line-height: 1.4; color: var(--white);
+  margin-bottom: 8px; min-height: 40px;
+}
+.day-check {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 2px solid var(--border);
+  margin: 0 auto; cursor: pointer;
+  transition: all 0.2s; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 12px;
+}
+.day-check.done { background: var(--green); border-color: var(--green); }
+
+/* ─── NOTIFICATION ─── */
+.toast {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 14px 20px;
+  font-size: 12px; z-index: 9999;
+  transform: translateY(80px); opacity: 0;
+  transition: all 0.3s;
+  border-left: 3px solid var(--green);
+  max-width: 300px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 15px rgba(0,212,255,0.3); }
+  50% { box-shadow: 0 0 30px rgba(0,212,255,0.6); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.4s ease forwards; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--purple); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
+  .week-grid { grid-template-columns: repeat(3, 1fr); }
+  .form-row { grid-template-columns: 1fr; }
+  .tabs { flex-wrap: wrap; }
+  header { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="glow-orb"></div>
+
+<header>
+  <div class="logo">⚡ AI AGENTS 2026 — BONUS DASHBOARD</div>
+  <div class="header-badges">
+    <div class="hbadge blue" id="pts-badge">0 PTS</div>
+    <div class="hbadge purple" id="level-badge">LEVEL 1</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button class="tab active t0" onclick="switchTab(0)">📊<br>DASHBOARD</button>
+    <button class="tab t1" onclick="switchTab(1)">⚡<br>7-DAY TRACKER</button>
+    <button class="tab t2" onclick="switchTab(2)">💰<br>ROI CALCULATOR</button>
+    <button class="tab t3" onclick="switchTab(3)">🏆<br>LEADERBOARD</button>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       TAB 0: DASHBOARD
+  ═══════════════════════════════════ -->
+  <div class="tab-panel active" id="panel-0">
+    <div class="section-title">OVERVIEW — <span>YOUR AI EMPIRE STATUS</span></div>
+
+    <div class="grid-5" style="margin-bottom:24px;">
+      <div class="stat-card blue">
+        <div class="stat-value blue" id="stat-pts">0</div>
+        <div class="stat-label">Total Points</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-value purple" id="stat-roi">$0</div>
+        <div class="stat-label">Projected ROI</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-value green" id="stat-tasks">0/7</div>
+        <div class="stat-label">Days Tracked</div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-value orange" id="stat-agents">0/5</div>
+        <div class="stat-label">Agents Used</div>
+      </div>
+      <div class="stat-card pink">
+        <div class="stat-value pink" id="stat-streak">0</div>
+        <div class="stat-label">Day Streak 🔥</div>
+      </div>
+    </div>
+
+    <!-- Level progress -->
+    <div class="card blue" style="margin-bottom:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <div>
+          <div style="font-family:'Orbitron',sans-serif; font-size:11px; color:var(--gray); letter-spacing:2px; margin-bottom:4px;">CURRENT LEVEL</div>
+          <div class="level-badge l1" id="main-level-badge">⚡ LEVEL 1: ACTIVATED</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:10px; color:var(--gray);">Next level at</div>
+          <div style="font-family:'Orbitron',sans-serif; font-size:18px; color:var(--blue);" id="next-pts">100 pts</div>
+        </div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-label">
+          <span>Progress to next level</span>
+          <span id="prog-pct">0%</span>
+        </div>
+        <div class="prog-track">
+          <div class="prog-fill blue" id="main-prog" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent ROI bars -->
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="card purple">
+        <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:var(--gray); letter-spacing:2px; margin-bottom:16px;">AGENT PERFORMANCE</div>
+        <div class="chart-container">
+          <div class="bar-chart" id="agent-bar-chart">
+            <!-- filled by JS -->
+          </div>
+        </div>
+      </div>
+      <div class="card green">
+        <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:var(--gray); letter-spacing:2px; margin-bottom:16px;">AGENT USAGE TRACKER</div>
+        <div id="agent-progs"><!-- filled by JS --></div>
+      </div>
+    </div>
+
+    <!-- Weekly planner -->
+    <div class="card blue" style="margin-bottom:20px;">
+      <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:var(--gray); letter-spacing:2px; margin-bottom:16px;">📅 WEEK 1 LAUNCH PLAN — CLICK TO COMPLETE</div>
+      <div class="week-grid" id="week-plan"><!-- filled by JS --></div>
+    </div>
+
+    <!-- Quick setup checklist -->
+    <div class="card orange">
+      <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:var(--gray); letter-spacing:2px; margin-bottom:16px;">🎯 SETUP CHECKLIST — EARN POINTS</div>
+      <div id="setup-checks"><!-- filled by JS --></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       TAB 1: 7-DAY TRACKER
+  ═══════════════════════════════════ -->
+  <div class="tab-panel" id="panel-1">
+    <div class="section-title">7-DAY AI AGENT — <span>CHALLENGE TRACKER</span></div>
+    <p style="font-size:11px; color:var(--gray); margin-bottom:20px;">Log your daily agent usage, tasks completed, and results. Points auto-calculate. Pre-filled with example Day 1 to show you how.</p>
+
+    <div id="day-cards"><!-- filled by JS --></div>
+
+    <div style="margin-top:24px;">
+      <button class="btn blue" onclick="addDay()">+ ADD DAY ENTRY</button>
+      <button class="btn ghost" style="margin-left:12px;" onclick="exportData()">↓ EXPORT SUMMARY</button>
+    </div>
+
+    <!-- Weekly totals -->
+    <div class="card purple" style="margin-top:24px;">
+      <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:var(--gray); letter-spacing:2px; margin-bottom:16px;">WEEK SUMMARY — AUTO-CALCULATED</div>
+      <div class="grid-4">
+        <div class="roi-result">
+          <div style="font-size:10px; color:var(--gray);">TOTAL LEADS</div>
+          <div class="roi-number" id="sum-leads" style="font-size:28px;">0</div>
+        </div>
+        <div class="roi-result">
+          <div style="font-size:10px; color:var(--gray);">TASKS DONE</div>
+          <div class="roi-number" id="sum-tasks" style="font-size:28px;">0</div>
+        </div>
+        <div class="roi-result">
+          <div style="font-size:10px; color:var(--gray);">REVENUE $</div>
+          <div class="roi-number" id="sum-rev" style="font-size:28px;">$0</div>
+        </div>
+        <div class="roi-result">
+          <div style="font-size:10px; color:var(--gray);">PTS EARNED</div>
+          <div class="roi-number" id="sum-pts" style="font-size:28px; color:var(--orange)">0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       TAB 2: ROI CALCULATOR
+  ═══════════════════════════════════ -->
+  <div class="tab-panel" id="panel-2">
+    <div class="section-title">AGENT ROI — <span>CALCULATOR & PLANNER</span></div>
+
+    <div class="grid-2">
+      <div>
+        <!-- Calculator -->
+        <div class="card blue" style="margin-bottom:20px;">
+          <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:var(--gray); letter-spacing:2px; margin-bottom:16px;">📊 ROI PROJECTOR</div>
+          <div class="form-group">
+            <label>Agent Used</label>
+            <select id="roi-agent" onchange="calcROI()">
+              <option value="closer">01 — Freelance Closer Pro</option>
+              <option value="marketing">02 — Marketing Strategist AI</option>
+              <option value="viral">03 — Viral Content Machine</option>
+              <option value="passive">04 — Passive Income Blueprint</option>
+              <option value="validator">05 — Product Validator Pro</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Input Volume</label>
+              <input type="number" id="roi-input" value="10" oninput="calcROI()" placeholder="e.g. 10 leads">
+            </div>
+            <div class="form-group">
+              <label>Avg. Sale Value ($)</label>
+              <input type="number" id="roi-sale" value="500" oninput="calcROI()" placeholder="e.g. 500">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Conv. Rate (%)</label>
+              <input type="number" id="roi-conv" value="20" oninput="calcROI()" max="100">
+            </div>
+            <div class="form-group">
+              <label>Time Period (weeks)</label>
+              <input type="number" id="roi-weeks" value="4" oninput="calcROI()">
+            </div>
+          </div>
+          <div class="roi-result" style="margin-top:8px;">
+            <div style="font-size:10px; color:var(--gray);">PROJECTED REVENUE</div>
+            <div class="roi-number" id="roi-result">$1,000</div>
+            <div style="font-size:10px; color:var(--gray);" id="roi-breakdown">10 leads × 20% conv × $500 avg</div>
+          </div>
+        </div>
+
+        <!-- Scenarios -->
+        <div class="card orange">
+          <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:var(--gray); letter-spacing:2px; margin-bottom:16px;">💡 PRE-BUILT SCENARIOS</div>
+          <div id="scenarios"><!-- filled by JS --></div>
+        </div>
+      </div>
+
+      <div>
+        <!-- Monthly planner -->
+        <div class="card purple">
+          <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:var(--gray); letter-spacing:2px; margin-bottom:16px;">📅 MONTHLY GROWTH PLANNER</div>
+          <div id="monthly-plan"><!-- filled by JS --></div>
+        </div>
+
+        <!-- Agent comparison -->
+        <div class="card green" style="margin-top:20px;">
+          <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:var(--gray); letter-spacing:2px; margin-bottom:16px;">⚡ AGENT SPEED COMPARISON</div>
+          <div id="agent-speeds"><!-- filled by JS --></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       TAB 3: LEADERBOARD
+  ═══════════════════════════════════ -->
+  <div class="tab-panel" id="panel-3">
+    <div class="section-title">COMMUNITY — <span>LEADERBOARD</span></div>
+    <p style="font-size:11px; color:var(--gray); margin-bottom:20px;">Add your name and points to the board. Compete, stay accountable, win.</p>
+
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="card blue">
+        <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:var(--gray); letter-spacing:2px; margin-bottom:16px;">ADD YOUR SCORE</div>
+        <div class="form-group">
+          <label>Your Name / Handle</label>
+          <input type="text" id="lb-name" placeholder="e.g. Alex M. 🇺🇸">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Points Earned</label>
+            <input type="number" id="lb-pts" placeholder="e.g. 450">
+          </div>
+          <div class="form-group">
+            <label>Top Agent Used</label>
+            <select id="lb-agent">
+              <option>Freelance Closer Pro</option>
+              <option>Marketing Strategist AI</option>
+              <option>Viral Content Machine</option>
+              <option>Passive Income Blueprint</option>
+              <option>Product Validator Pro</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Best Result (optional)</label>
+          <input type="text" id="lb-result" placeholder="e.g. Closed $2k client in 3 days">
+        </div>
+        <button class="btn blue" onclick="addToLeaderboard()">+ JOIN LEADERBOARD</button>
+      </div>
+
+      <div class="card purple">
+        <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:var(--gray); letter-spacing:2px; margin-bottom:16px;">🏆 TOP PERFORMERS</div>
+        <div id="lb-list"><!-- filled by JS --></div>
+      </div>
+    </div>
+
+    <!-- Achievement badges -->
+    <div class="card pink">
+      <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:var(--gray); letter-spacing:2px; margin-bottom:16px;">🎖️ ACHIEVEMENT BADGES</div>
+      <div class="grid-4" id="badges"><!-- filled by JS --></div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<div class="toast" id="toast">✅ Action completed!</div>
+
+<script>
+// ═══════════════════ STATE ═══════════════════
+const LEVELS = [
+  { pts: 0,    label: '⚡ LEVEL 1: ACTIVATED', cls: 'l1' },
+  { pts: 100,  label: '🔥 LEVEL 2: OPERATOR',  cls: 'l2' },
+  { pts: 400,  label: '🚀 LEVEL 3: SCALER',    cls: 'l3' },
+  { pts: 700,  label: '💎 LEVEL 4: BUILDER',   cls: 'l4' },
+  { pts: 1200, label: '👑 LEVEL 5: MASTER',    cls: 'l5' },
+];
+
+const AGENTS = [
+  { name: 'Closer Pro',     color: '#00D4FF', emoji: '🎯', col: 'blue',   key: 'closer',    time: '5 min', roi: '$2k/mo',  conv: 0.20 },
+  { name: 'Strategist AI',  color: '#8B5CF6', emoji: '📊', col: 'purple', key: 'marketing', time: '8 min', roi: '$5k/mo',  conv: 0.05 },
+  { name: 'Viral Machine',  color: '#00FF88', emoji: '🔥', col: 'green',  key: 'viral',     time: '3 min', roi: '80k views',conv: null },
+  { name: 'Passive Income', color: '#FF8C00', emoji: '💰', col: 'orange', key: 'passive',   time: '10 min',roi: '$1.5k/mo',conv: 0.03 },
+  { name: 'Validator Pro',  color: '#FF006E', emoji: '✅', col: 'pink',   key: 'validator', time: '6 min', roi: 'Save $$$', conv: null },
+];
+
+let state = {
+  pts: 0,
+  agentUsage: [0, 0, 0, 0, 0],
+  setupDone: [false, false, false, false, false, false],
+  weekDone: [false, false, false, false, false, false, false],
+  days: [
+    { day: 1, agent: 'Freelance Closer Pro', task: '3 cold emails sent', leads: 3, result: '$500 potential', notes: 'One replied, follow-up tomorrow', revenue: 0 },
+  ],
+  leaderboard: [
+    { name: 'Sarah K. 🇬🇧', pts: 980,  agent: 'Viral Content Machine',   result: '80k views in 48h' },
+    { name: 'Alex M. 🇺🇸',  pts: 850,  agent: 'Freelance Closer Pro',    result: '$2k client Week 1' },
+    { name: 'Diego R. 🇦🇺', pts: 720,  agent: 'Product Validator Pro',   result: 'First $300 sale' },
+    { name: 'Mia T. 🇩🇪',   pts: 580,  agent: 'Marketing Strategist AI', result: 'Funnel live in 3 days' },
+    { name: 'Leo B. 🇧🇷',   pts: 410,  agent: 'Passive Income Blueprint',result: '$500/mo passive' },
+  ],
+};
+
+// ═══════════════════ TABS ═══════════════════
+function switchTab(n) {
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===n));
+  document.querySelectorAll('.tab-panel').forEach((p,i) => p.classList.toggle('active', i===n));
+  document.querySelectorAll('.tab').forEach((t,i) => {
+    t.className = 'tab' + (i===n ? ` active t${i}` : '');
+    if(i===n) t.setAttribute('onclick', `switchTab(${i})`);
+  });
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    t.onclick = ()=>switchTab(i);
+    t.className = `tab${i===n?' active t'+i:''}`;
+  });
+}
+
+// ═══════════════════ POINTS / LEVEL ═══════════════════
+function getLevel(pts) {
+  let lv = LEVELS[0];
+  for(const l of LEVELS) { if(pts >= l.pts) lv = l; }
+  return lv;
+}
+function getNextLevel(pts) {
+  for(const l of LEVELS) { if(pts < l.pts) return l; }
+  return null;
+}
+
+function updateGlobalStats() {
+  const pts = state.pts;
+  document.getElementById('pts-badge').textContent = pts + ' PTS';
+  document.getElementById('stat-pts').textContent = pts;
+
+  const lv = getLevel(pts);
+  document.getElementById('level-badge').textContent = lv.label.replace(/.*LEVEL /, 'LVL ').split(':')[0];
+  document.getElementById('main-level-badge').className = `level-badge ${lv.cls}`;
+  document.getElementById('main-level-badge').textContent = lv.label;
+
+  const next = getNextLevel(pts);
+  if(next) {
+    document.getElementById('next-pts').textContent = next.pts + ' pts';
+    const prev = LEVELS[LEVELS.indexOf(lv)];
+    const range = next.pts - prev.pts;
+    const prog = Math.min(100, Math.round(((pts - prev.pts) / range) * 100));
+    document.getElementById('main-prog').style.width = prog + '%';
+    document.getElementById('prog-pct').textContent = prog + '%';
+  } else {
+    document.getElementById('next-pts').textContent = 'MAX!';
+    document.getElementById('main-prog').style.width = '100%';
+    document.getElementById('prog-pct').textContent = '100%';
+  }
+
+  const usedAgents = state.agentUsage.filter(v=>v>0).length;
+  document.getElementById('stat-agents').textContent = usedAgents + '/5';
+  document.getElementById('stat-tasks').textContent = state.days.length + '/7';
+
+  const totalRev = state.days.reduce((a,d)=>a+(parseFloat(d.revenue)||0),0);
+  document.getElementById('stat-roi').textContent = '$' + totalRev.toLocaleString();
+
+  // streak
+  let streak = 0;
+  for(let i=state.weekDone.length-1;i>=0;i--){ if(state.weekDone[i]) streak++; else break; }
+  document.getElementById('stat-streak').textContent = streak;
+
+  renderAgentBars();
+  renderAgentProgs();
+  renderWeekPlan();
+  renderSetupChecks();
+  renderDays();
+  renderLeaderboard();
+  renderSummary();
+}
+
+// ═══════════════════ AGENT BARS ═══════════════════
+function renderAgentBars() {
+  const max = Math.max(...state.agentUsage, 1);
+  const html = AGENTS.map((a,i) => `
+    <div class="bar-wrap">
+      <div class="bar" style="height:${Math.max(8,(state.agentUsage[i]/max)*140)}px; background:${a.color}; box-shadow: 0 0 10px ${a.color}44;"
+           onclick="bumpAgent(${i})" title="Click to log usage">
+        <div class="bar-val" style="color:${a.color}">${state.agentUsage[i]}</div>
+      </div>
+      <div class="bar-lbl">${a.emoji}</div>
+    </div>
+  `).join('');
+  document.getElementById('agent-bar-chart').innerHTML = html;
+}
+
+function bumpAgent(i) {
+  state.agentUsage[i]++;
+  state.pts += 15;
+  toast(`+15 pts — ${AGENTS[i].name} used!`);
+  updateGlobalStats();
+}
+
+// ═══════════════════ AGENT PROGS ═══════════════════
+function renderAgentProgs() {
+  const max = Math.max(...state.agentUsage, 1);
+  const html = AGENTS.map((a,i) => `
+    <div class="prog-wrap">
+      <div class="prog-label">
+        <span>${a.emoji} ${a.name}</span>
+        <span style="color:${a.color}">${state.agentUsage[i]}x</span>
+      </div>
+      <div class="prog-track">
+        <div class="prog-fill ${a.col}" style="width:${Math.max(2,(state.agentUsage[i]/Math.max(max,5))*100)}%"></div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('agent-progs').innerHTML = html;
+}
+
+// ═══════════════════ WEEK PLAN ═══════════════════
+const WEEK_TASKS = [
+  { day: 'MON', task: 'Deploy all 5 agents in ChatGPT / Claude', color: '#00D4FF' },
+  { day: 'TUE', task: 'Run Closer Pro → Send 10 cold emails', color: '#8B5CF6' },
+  { day: 'WED', task: 'Get funnel strategy from Strategist AI', color: '#00FF88' },
+  { day: 'THU', task: 'Film 1 script from Viral Machine', color: '#FF8C00' },
+  { day: 'FRI', task: 'Run Passive Blueprint → Set up email list', color: '#FF006E' },
+  { day: 'SAT', task: 'Validate 1 product with Validator Pro', color: '#00D4FF' },
+  { day: 'SUN', task: 'Review results → Log ROI → Plan Week 2', color: '#8B5CF6' },
+];
+
+function renderWeekPlan() {
+  const html = WEEK_TASKS.map((t,i) => `
+    <div class="day-card">
+      <div class="day-name" style="color:${t.color}">${t.day}</div>
+      <div class="day-task">${t.task}</div>
+      <div class="day-check ${state.weekDone[i]?'done':''}" onclick="toggleWeek(${i})">
+        ${state.weekDone[i]?'✓':''}
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('week-plan').innerHTML = html;
+}
+
+function toggleWeek(i) {
+  if(!state.weekDone[i]) { state.pts += 20; toast('+20 pts — Day completed! 🔥'); }
+  else { state.pts = Math.max(0, state.pts - 20); }
+  state.weekDone[i] = !state.weekDone[i];
+  updateGlobalStats();
+}
+
+// ═══════════════════ SETUP CHECKS ═══════════════════
+const SETUP_ITEMS = [
+  { title: 'Download & save your ebook PDF', sub: 'Create folder "AI Agents 2026/" with subfolders per agent', pts: 10 },
+  { title: 'Deploy Agent 01 — Freelance Closer Pro in ChatGPT', sub: 'Paste Master Prompt → Name it → Save → Test with your service', pts: 10 },
+  { title: 'Deploy Agent 02 — Marketing Strategist AI', sub: 'Test: "I sell $97 courses, build me a full funnel"', pts: 10 },
+  { title: 'Deploy Agent 03 — Viral Content Machine', sub: 'Test: "3 TikTok scripts, make money online niche, shocking emotion"', pts: 10 },
+  { title: 'Deploy Agent 04 — Passive Income Blueprint', sub: 'Test: "5h/week, $0 budget — design my passive income system"', pts: 10 },
+  { title: 'Deploy Agent 05 — Product Validator Pro', sub: 'Test: "5 validated products for USA market right now"', pts: 10 },
+];
+
+function renderSetupChecks() {
+  const html = SETUP_ITEMS.map((it,i) => `
+    <div class="check-item ${state.setupDone[i]?'done':''}" onclick="toggleSetup(${i})">
+      <div class="check-box">${state.setupDone[i]?'✓':''}</div>
+      <div class="check-text">
+        <div class="check-title">${it.title}</div>
+        <div class="check-sub">${it.sub}</div>
+      </div>
+      <div class="check-pts">+${it.pts} pts</div>
+    </div>
+  `).join('');
+  document.getElementById('setup-checks').innerHTML = html;
+}
+
+function toggleSetup(i) {
+  if(!state.setupDone[i]) { state.pts += SETUP_ITEMS[i].pts; toast(`+${SETUP_ITEMS[i].pts} pts — Setup step complete!`); }
+  else { state.pts = Math.max(0, state.pts - SETUP_ITEMS[i].pts); }
+  state.setupDone[i] = !state.setupDone[i];
+  updateGlobalStats();
+}
+
+// ═══════════════════ 7-DAY TRACKER ═══════════════════
+function renderDays() {
+  const html = state.days.map((d,i) => `
+    <div class="card ${['blue','purple','green','pink','orange','blue','purple'][i%7]}" style="margin-bottom:16px;" id="day-card-${i}">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <div style="font-family:'Orbitron',sans-serif; font-size:12px; color:var(--blue)">DAY ${d.day}</div>
+        <div style="display:flex; gap:8px;">
+          <div class="tag blue">${d.pts||0} PTS</div>
+          <button class="btn danger sm" onclick="removeDay(${i})">✕</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Agent Used</label>
+          <select onchange="updateDay(${i},'agent',this.value)">
+            ${AGENTS.map(a=>`<option ${d.agent===a.name?'selected':''}>${a.name}</option>`).join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Task Completed</label>
+          <input type="text" value="${d.task}" placeholder="e.g. 3 cold emails sent" oninput="updateDay(${i},'task',this.value)">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Leads / Outputs</label>
+          <input type="number" value="${d.leads}" oninput="updateDay(${i},'leads',this.value)">
+        </div>
+        <div class="form-group">
+          <label>Revenue Earned ($)</label>
+          <input type="number" value="${d.revenue||0}" oninput="updateDay(${i},'revenue',this.value)">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Result / Notes</label>
+        <input type="text" value="${d.notes||d.result||''}" placeholder="What happened? Any replies, sales, views?" oninput="updateDay(${i},'notes',this.value)">
+      </div>
+      <div style="display:flex; align-items:center; gap:12px; margin-top:4px;">
+        <div style="flex:1;">
+          <div class="prog-wrap">
+            <div class="prog-label"><span>Daily Progress</span><span style="color:var(--green)">${calcDayProgress(d)}%</span></div>
+            <div class="prog-track"><div class="prog-fill green" style="width:${calcDayProgress(d)}%"></div></div>
+          </div>
+        </div>
+        <div style="font-size:20px;">${calcDayEmoji(d)}</div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('day-cards').innerHTML = html;
+  renderSummary();
+}
+
+function calcDayProgress(d) {
+  let score = 0;
+  if(d.agent) score += 20;
+  if(d.task && d.task.length > 3) score += 20;
+  if(d.leads > 0) score += 20;
+  if(d.notes && d.notes.length > 3) score += 20;
+  if(d.revenue > 0) score += 20;
+  return score;
+}
+function calcDayEmoji(d) {
+  const p = calcDayProgress(d);
+  if(p === 100) return '🏆';
+  if(p >= 60) return '🔥';
+  if(p >= 40) return '⚡';
+  return '📝';
+}
+
+function updateDay(i, field, val) {
+  state.days[i][field] = val;
+  // auto points
+  state.days[i].pts = Math.round(calcDayProgress(state.days[i]) * 0.5);
+  state.pts = state.setupDone.filter(Boolean).length * 10
+    + state.weekDone.filter(Boolean).length * 20
+    + state.agentUsage.reduce((a,b)=>a+b,0) * 15
+    + state.days.reduce((a,d)=>a+(d.pts||0),0);
+  updateGlobalStats();
+}
+
+function addDay() {
+  const n = state.days.length + 1;
+  if(n > 7) { toast('7-day challenge complete! Start a new week.'); return; }
+  state.days.push({ day: n, agent: 'Freelance Closer Pro', task: '', leads: 0, revenue: 0, notes: '', pts: 0 });
+  renderDays();
+  toast(`Day ${n} added — log your results!`);
+}
+
+function removeDay(i) {
+  state.days.splice(i,1);
+  state.days.forEach((d,j) => d.day = j+1);
+  renderDays();
+}
+
+function renderSummary() {
+  const totalLeads = state.days.reduce((a,d)=>a+(parseFloat(d.leads)||0),0);
+  const totalTasks = state.days.filter(d=>d.task && d.task.length>2).length;
+  const totalRev = state.days.reduce((a,d)=>a+(parseFloat(d.revenue)||0),0);
+  const totalPts = state.days.reduce((a,d)=>a+(d.pts||0),0);
+  document.getElementById('sum-leads').textContent = totalLeads;
+  document.getElementById('sum-tasks').textContent = totalTasks;
+  document.getElementById('sum-rev').textContent = '$' + totalRev.toLocaleString();
+  document.getElementById('sum-pts').textContent = totalPts;
+}
+
+function exportData() {
+  const lines = ['DAY,AGENT,TASK,LEADS,REVENUE,NOTES', ...state.days.map(d=>
+    `${d.day},"${d.agent}","${d.task}",${d.leads},${d.revenue||0},"${d.notes||''}"`)];
+  const blob = new Blob([lines.join('\n')], {type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'AI_Agents_7Day_Tracker.csv';
+  a.click();
+  toast('CSV exported! Open in Google Sheets or Excel.');
+}
+
+// ═══════════════════ ROI CALCULATOR ═══════════════════
+const SCENARIOS = [
+  { label: 'Freelancer — Closer Pro', agent: 'closer', input: 20, conv: 15, sale: 1000, weeks: 4, desc: '20 cold emails/week → $3k/mo projected' },
+  { label: 'Content Creator — Viral', agent: 'viral', input: 500, conv: 1, sale: 50, weeks: 8, desc: '3 posts/week → affiliate clicks → $2k' },
+  { label: 'Digital Product — Passive', agent: 'passive', input: 100, conv: 3, sale: 27, weeks: 12, desc: 'Email list → $81/mo → scale to $1k' },
+  { label: 'Dropship — Validator Pro', agent: 'validator', input: 50, conv: 2, sale: 35, weeks: 6, desc: 'Validated product → test $5/day ads' },
+];
+
+function calcROI() {
+  const input = parseFloat(document.getElementById('roi-input').value)||0;
+  const sale = parseFloat(document.getElementById('roi-sale').value)||0;
+  const conv = parseFloat(document.getElementById('roi-conv').value)||0;
+  const weeks = parseFloat(document.getElementById('roi-weeks').value)||1;
+  const result = Math.round(input * (conv/100) * sale * weeks);
+  document.getElementById('roi-result').textContent = '$' + result.toLocaleString();
+  document.getElementById('roi-breakdown').textContent = `${input} inputs × ${conv}% conv × $${sale} avg × ${weeks} weeks`;
+}
+
+function loadScenario(s) {
+  document.getElementById('roi-agent').value = s.agent;
+  document.getElementById('roi-input').value = s.input;
+  document.getElementById('roi-conv').value = s.conv;
+  document.getElementById('roi-sale').value = s.sale;
+  document.getElementById('roi-weeks').value = s.weeks;
+  calcROI();
+}
+
+function renderScenarios() {
+  const html = SCENARIOS.map((s,i) => `
+    <div style="background:var(--mid); border-radius:10px; padding:14px; margin-bottom:10px; cursor:pointer; border:1px solid var(--border); transition:border-color 0.2s;"
+         onmouseover="this.style.borderColor='var(--orange)'" onmouseout="this.style.borderColor='var(--border)'"
+         onclick="loadScenario(${JSON.stringify(s).replace(/"/g,'&quot;')})">
+      <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:var(--orange); margin-bottom:4px;">${s.label}</div>
+      <div style="font-size:11px; color:var(--gray);">${s.desc}</div>
+    </div>
+  `).join('');
+  document.getElementById('scenarios').innerHTML = html;
+}
+
+const MONTHLY = [
+  { month: 'Week 1', task: 'Deploy all agents + run first cold outreach with Closer Pro', milestone: 'First reply', color: '#00D4FF' },
+  { month: 'Week 2', task: 'Post 3 Viral scripts + build lead magnet from Strategist output', milestone: 'First lead', color: '#8B5CF6' },
+  { month: 'Week 3', task: 'Launch email sequence + publish first digital product', milestone: 'First sale $', color: '#00FF88' },
+  { month: 'Week 4', task: 'Analyze all data + scale best-performing channel with $5/day ad', milestone: '$500+ revenue', color: '#FF8C00' },
+];
+
+function renderMonthlyPlan() {
+  const html = MONTHLY.map((m,i) => `
+    <div style="display:flex; gap:12px; margin-bottom:14px;">
+      <div style="width:3px; background:${m.color}; border-radius:2px; flex-shrink:0;"></div>
+      <div>
+        <div style="font-family:'Orbitron',sans-serif; font-size:10px; color:${m.color}; margin-bottom:3px;">${m.month}</div>
+        <div style="font-size:11px; color:var(--white); margin-bottom:3px;">${m.task}</div>
+        <div style="font-size:10px; color:var(--gray);">Milestone: ${m.milestone}</div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('monthly-plan').innerHTML = html;
+}
+
+const SPEEDS = [
+  { name: 'Closer Pro', time: '5 min', desc: 'Cold email ready', pct: 90, color: 'blue' },
+  { name: 'Viral Machine', time: '3 min', desc: 'Script ready to film', pct: 100, color: 'green' },
+  { name: 'Strategist AI', time: '8 min', desc: 'Full funnel built', pct: 70, color: 'purple' },
+  { name: 'Validator Pro', time: '6 min', desc: '5 products validated', pct: 80, color: 'pink' },
+  { name: 'Passive Blueprint', time: '10 min', desc: 'Full system designed', pct: 60, color: 'orange' },
+];
+
+function renderAgentSpeeds() {
+  const html = SPEEDS.map(s => `
+    <div class="prog-wrap">
+      <div class="prog-label">
+        <span>${s.name} — ${s.desc}</span>
+        <span style="color:var(--green)">⚡ ${s.time}</span>
+      </div>
+      <div class="prog-track">
+        <div class="prog-fill ${s.color}" style="width:${s.pct}%"></div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('agent-speeds').innerHTML = html;
+}
+
+// ═══════════════════ LEADERBOARD ═══════════════════
+function renderLeaderboard() {
+  const sorted = [...state.leaderboard].sort((a,b)=>b.pts-a.pts);
+  const medals = ['🥇','🥈','🥉'];
+  const rankCls = ['gold','silver','bronze'];
+  const html = sorted.slice(0,8).map((e,i) => `
+    <div class="lb-row">
+      <div class="lb-rank ${rankCls[i]||''}">${medals[i]||`#${i+1}`}</div>
+      <div>
+        <div class="lb-name">${e.name}</div>
+        <div class="lb-level">${e.agent} · ${e.result||''}</div>
+      </div>
+      <div class="lb-pts">${e.pts} pts</div>
+    </div>
+  `).join('');
+  document.getElementById('lb-list').innerHTML = html;
+}
+
+function addToLeaderboard() {
+  const name = document.getElementById('lb-name').value.trim();
+  const pts = parseInt(document.getElementById('lb-pts').value)||0;
+  const agent = document.getElementById('lb-agent').value;
+  const result = document.getElementById('lb-result').value.trim();
+  if(!name) { toast('Enter your name!'); return; }
+  state.leaderboard.push({ name, pts, agent, result });
+  renderLeaderboard();
+  toast(`🏆 ${name} added to the leaderboard!`);
+  document.getElementById('lb-name').value='';
+  document.getElementById('lb-pts').value='';
+  document.getElementById('lb-result').value='';
+}
+
+// ═══════════════════ BADGES ═══════════════════
+const BADGE_DEFS = [
+  { emoji:'🚀', name:'Launcher', desc:'Deployed all 5 agents', earned: ()=>state.setupDone.filter(Boolean).length>=5 },
+  { emoji:'📧', name:'Cold King', desc:'Tracked 5+ leads', earned: ()=>state.days.reduce((a,d)=>a+(parseFloat(d.leads)||0),0)>=5 },
+  { emoji:'💰', name:'First Dollar', desc:'Logged any revenue', earned: ()=>state.days.some(d=>parseFloat(d.revenue)>0) },
+  { emoji:'🔥', name:'On Fire', desc:'Completed Week 1 plan', earned: ()=>state.weekDone.filter(Boolean).length>=7 },
+  { emoji:'👑', name:'Master', desc:'Earned 1,000+ pts', earned: ()=>state.pts>=1000 },
+  { emoji:'🎯', name:'Closer', desc:'Used Closer Pro 5x', earned: ()=>state.agentUsage[0]>=5 },
+  { emoji:'📊', name:'Strategist', desc:'Used Strategist 3x', earned: ()=>state.agentUsage[1]>=3 },
+  { emoji:'✅', name:'Validated', desc:'Used Validator 3x', earned: ()=>state.agentUsage[4]>=3 },
+];
+
+function renderBadges() {
+  const html = BADGE_DEFS.map(b => {
+    const earned = b.earned();
+    return `
+    <div style="background:var(--mid); border-radius:12px; padding:16px; text-align:center;
+         border:1px solid ${earned?'var(--green)':'var(--border)'};
+         opacity:${earned?1:0.4}; transition:all 0.3s;">
+      <div style="font-size:24px; margin-bottom:6px; filter:${earned?'none':'grayscale(1)'}">${b.emoji}</div>
+      <div style="font-family:'Orbitron',sans-serif; font-size:9px; color:${earned?'var(--green)':'var(--gray)'}; margin-bottom:3px;">${b.name}</div>
+      <div style="font-size:9px; color:var(--gray);">${b.desc}</div>
+      ${earned?'<div style="font-size:9px; color:var(--green); margin-top:4px;">✓ EARNED</div>':'<div style="font-size:9px; color:var(--gray); margin-top:4px;">LOCKED</div>'}
+    </div>`;
+  }).join('');
+  document.getElementById('badges').innerHTML = html;
+}
+
+// ═══════════════════ TOAST ═══════════════════
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+// ═══════════════════ INIT ═══════════════════
+function init() {
+  renderScenarios();
+  renderMonthlyPlan();
+  renderAgentSpeeds();
+  calcROI();
+  renderLeaderboard();
+  renderBadges();
+  updateGlobalStats();
+  // Animate bars in
+  setTimeout(()=>renderAgentBars(), 300);
+  // Re-render badges on state change
+  setInterval(renderBadges, 2000);
+}
+
+// Re-attach tab onclick after initial render
+document.querySelectorAll('.tab').forEach((t,i)=>{ t.onclick=()=>switchTab(i); });
+init();
+</script>
+</body>
+</html>
